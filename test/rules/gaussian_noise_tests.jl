@@ -64,6 +64,23 @@
     end
 end
 
+# Where `W + Σ⁻¹` is not positive definite, the integral over the other edge diverges, and the formulas
+# would return an infinite or wrongly signed precision
+@testitem "rules:Gaussian nodes: a message whose integral through the noise diverges" tags = [:rules] begin
+    using StandardMessagePassingRules, MessagePassingRulesTestUtils, MessagePassingRulesBase, ExponentialFamily, BayesBase, Distributions
+    using LinearAlgebra
+
+    for w in (-0.5, -1.0)
+        message = NormalWeightedMeanPrecision(0.4, w)
+        @test_throws ArgumentError call_message_update_rule(NormalMeanVariance, :μ; m = (out = message, v = PointMass(2.0)))
+        @test_throws ArgumentError call_message_update_rule(NormalMeanPrecision, :out; m = (μ = message, τ = PointMass(0.5)))
+    end
+    message = MvNormalWeightedMeanPrecision([0.5, -1.0], [1.0 0.0; 0.0 -10.0])
+    Σ = [0.5 0.1; 0.1 0.3]
+    @test_throws ArgumentError call_message_update_rule(MvNormalMeanCovariance, :μ; m = (out = message, Σ = PointMass(Σ)))
+    @test_throws ArgumentError call_message_update_rule(MvNormalMeanPrecision, :out; m = (μ = message, Λ = PointMass(inv(Σ))))
+end
+
 @testitem "rules:Gaussian nodes: a known noise as a marginal, improper messages through it" tags = [:rules] begin
     # RxInfer gives a constant noise as a marginal, `q[:Σ]`: the same messages in natural parameters
     using StandardMessagePassingRules, MessagePassingRulesTestUtils, ExponentialFamily, BayesBase, Distributions
