@@ -26,7 +26,7 @@ The changes below are to be released as 1.1.0.
   before. A proper message in weighted-mean form now comes out in weighted-mean form, for
   example `NormalWeightedMeanPrecision(4/3, 1/3)` where it used to be the equal
   `NormalMeanVariance(4.0, 3.0)`.
-- The compat on ExponentialFamily is 2.9.2, whose `mean(loggamma, d)` for the Gamma family
+- The compat on ExponentialFamily is 2.9.3, whose `mean(loggamma, d)` for the Gamma family
   includes Binet's remainder, so the average energies of the Gamma nodes with a random shape
   are no longer too low.
 

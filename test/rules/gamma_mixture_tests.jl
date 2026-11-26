@@ -39,7 +39,7 @@ end
                 GammaShapeRate(0.5 * 2.0 + 0.5 * 3.0, 0.5 / 3 + 0.5 / 2),
         ],
     )
-    # The expected value uses E[log Γ(a)] of ExponentialFamily 2.9.2, which includes Binet's remainder.
+    # The expected value uses E[log Γ(a)] of ExponentialFamily 2.9.3, which includes Binet's remainder.
     # A Categorical is not checked in BigFloat, whose probabilities no longer sum to one
     # (see gamma_categorical_dirichlet_tests.jl).
     @test_message_update_rule(
