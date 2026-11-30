@@ -78,6 +78,18 @@ variance, adds the variances:
 )
 ```
 
+A message in weighted-mean form goes through the noise in natural parameters, and comes out in
+weighted-mean form. It may be improper, as the sites of cavity propagation can be: a singular or
+indefinite precision is propagated exactly, as long as the precision plus `1/v` is positive, and
+otherwise the integral over `out` diverges and the rule throws an `ArgumentError`:
+
+```@example normal
+@call_message_update_rule(
+    node = NormalMeanVariance, target = :out,
+    m = (μ = NormalWeightedMeanPrecision(1.0, -0.25), v = PointMass(2.0)),
+)
+```
+
 The variational message takes the marginals of `μ` and `v`. It keeps the mean of `q(μ)`, ignores
 its variance, and uses `1/E[1/v] = 0.5` of the Gamma marginal as the variance:
 

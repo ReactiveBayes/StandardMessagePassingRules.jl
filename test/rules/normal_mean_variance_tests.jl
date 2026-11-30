@@ -12,7 +12,8 @@
             (m = (μ = PointMass(2.0), v = PointMass(1.0)),) => NormalMeanVariance(2.0, 1.0),
             (m = (μ = NormalMeanVariance(0.0, 1.0), v = PointMass(2.0)),) => ExpectedWithLogScale(NormalMeanVariance(0.0, 3.0), 0),
             (m = (μ = NormalMeanPrecision(2.0, 0.5), v = PointMass(1.0)),) => ExpectedWithLogScale(NormalMeanVariance(2.0, 3.0), 0),
-            (m = (μ = NormalWeightedMeanPrecision(2.0, 0.5), v = PointMass(1.0)),) => ExpectedWithLogScale(NormalMeanVariance(4.0, 3.0), 0),
+            # a weighted-mean message stays in natural parameters: N(4, 3) as ξ = 4/3, w = 1/3
+            (m = (μ = NormalWeightedMeanPrecision(2.0, 0.5), v = PointMass(1.0)),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(4 / 3, 1 / 3), 0),
             (q = (μ = PointMass(1.0), v = PointMass(2.0)),) => NormalMeanVariance(1.0, 2.0),
             (q = (μ = NormalMeanVariance(1.0, 2.0), v = InverseGamma(3.0, 4.0)),) => NormalMeanVariance(1.0, 4 / 3),
             (m = (μ = PointMass(-1.0),), q = (v = InverseGamma(3.0, 4.0),)) => NormalMeanVariance(-1.0, 4 / 3),
@@ -30,7 +31,7 @@ end
         cases = [
             (m = (out = PointMass(-1.0), v = PointMass(2.0)),) => NormalMeanVariance(-1.0, 2.0),
             (m = (out = NormalMeanVariance(0.0, 1.0), v = PointMass(2.0)),) => ExpectedWithLogScale(NormalMeanVariance(0.0, 3.0), 0),
-            (m = (out = NormalWeightedMeanPrecision(2.0, 0.5), v = PointMass(1.0)),) => ExpectedWithLogScale(NormalMeanVariance(4.0, 3.0), 0),
+            (m = (out = NormalWeightedMeanPrecision(2.0, 0.5), v = PointMass(1.0)),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(4 / 3, 1 / 3), 0),
             (q = (out = PointMass(1.0), v = PointMass(2.0)),) => NormalMeanVariance(1.0, 2.0),
             (q = (out = NormalMeanVariance(1.0, 2.0), v = InverseGamma(3.0, 4.0)),) => NormalMeanVariance(1.0, 4 / 3),
             (m = (out = PointMass(-1.0),), q = (v = InverseGamma(3.0, 4.0),)) => NormalMeanVariance(-1.0, 4 / 3),
@@ -129,21 +130,21 @@ end
         node = NormalMeanVariance, target = (:out, :μ),
         cases = [
             (m = (out = PointMass(1.0), μ = NormalMeanVariance(0.0, 1.0)), q = (v = PointMass(2.0),)) =>
-                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalWeightedMeanPrecision(0.5, 1.5)),
+                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalMeanVariance(1 / 3, 2 / 3)),
             (m = (out = NormalMeanVariance(0.0, 1.0), μ = PointMass(1.0)), q = (v = PointMass(2.0),)) =>
-                FactorizedCluster((:out,) => NormalWeightedMeanPrecision(0.5, 1.5), (:μ,) => PointMass(1.0)),
+                FactorizedCluster((:out,) => NormalMeanVariance(1 / 3, 2 / 3), (:μ,) => PointMass(1.0)),
             # An inverse gamma q_v, InverseGamma(3, 4): E[1/v] = 3/4, so the precision added is 3/4.
             (m = (out = PointMass(1.0), μ = NormalMeanVariance(0.0, 1.0)), q = (v = InverseGamma(3.0, 4.0),)) =>
-                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalWeightedMeanPrecision(0.75, 1.75)),
+                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalMeanVariance(3 / 7, 4 / 7)),
         ],
     )
     @test_marginal_update_rule(
         node = NormalMeanVariance, target = (:out, :μ, :v),
         cases = [
             (m = (out = NormalMeanVariance(0.0, 1.0), μ = PointMass(1.0), v = PointMass(2.0)),) =>
-                FactorizedCluster((:out,) => NormalWeightedMeanPrecision(0.5, 1.5), (:μ,) => PointMass(1.0), (:v,) => PointMass(2.0)),
+                FactorizedCluster((:out,) => NormalMeanVariance(1 / 3, 2 / 3), (:μ,) => PointMass(1.0), (:v,) => PointMass(2.0)),
             (m = (out = PointMass(1.0), μ = NormalMeanVariance(0.0, 1.0), v = PointMass(2.0)),) =>
-                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalWeightedMeanPrecision(0.5, 1.5), (:v,) => PointMass(2.0)),
+                FactorizedCluster((:out,) => PointMass(1.0), (:μ,) => NormalMeanVariance(1 / 3, 2 / 3), (:v,) => PointMass(2.0)),
             (m = (out = NormalMeanVariance(1.0, 1.0), μ = NormalMeanVariance(2.0, 0.5), v = PointMass(2.0)),) =>
                 FactorizedCluster((:out, :μ) => MvNormalWeightedMeanPrecision([1.0, 4.0], [1.5 -0.5; -0.5 2.5]), (:v,) => PointMass(2.0)),
         ],
