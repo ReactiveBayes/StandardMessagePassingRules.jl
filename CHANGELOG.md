@@ -4,9 +4,18 @@ All notable changes to StandardMessagePassingRules.jl are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.1]
 
-The changes below are to be released as 1.1.0.
+### Fixed
+
+- A message in weighted-mean form whose integral through the noise of a Gaussian node diverges,
+  where `W + Σ⁻¹` is not positive definite, goes through by the same natural-parameter formulas
+  instead of throwing an `ArgumentError`: for an invertible `W`, the precision `(W⁻¹ + Σ)⁻¹`, as in
+  1.0. Loopy Gaussian belief propagation, such as over `GaussianCoupling` factors, sends such
+  messages on the way to proper beliefs, and 1.1.0 stopped it at the first one. Only a singular
+  `I + W Σ`, where the message would have an infinite precision, throws.
+
+## [1.1.0]
 
 ### Changed
 
@@ -20,8 +29,8 @@ The changes below are to be released as 1.1.0.
   marginal). Such a message may be improper. For example, a site of cavity propagation
   (RxInfer's `LaplacePropagation()` and `ExpectationPropagation()`) may have a singular or
   indefinite precision. The rules propagate it exactly wherever the integral over the other
-  edge exists, that is, where `W + Σ⁻¹` is positive definite, and throw an `ArgumentError`
-  elsewhere. Before, the multivariate nodes went through the message's moments, which silently
+  edge exists, that is, where `W + Σ⁻¹` is positive definite, and threw an `ArgumentError`
+  elsewhere (no longer so in 1.1.1). Before, the multivariate nodes went through the message's moments, which silently
   replaced an indefinite precision with a positive definite one. Other messages are handled as
   before. A proper message in weighted-mean form now comes out in weighted-mean form, for
   example `NormalWeightedMeanPrecision(4/3, 1/3)` where it used to be the equal
@@ -36,5 +45,6 @@ The first release: the standard nodes (the distributions, arithmetic, logic, the
 [ReactiveMP](https://github.com/ReactiveBayes/ReactiveMP.jl) repository, whose history this
 repository keeps.
 
-[Unreleased]: https://github.com/ReactiveBayes/StandardMessagePassingRules.jl/compare/v1.0.0...HEAD
+[1.1.1]: https://github.com/ReactiveBayes/StandardMessagePassingRules.jl/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/ReactiveBayes/StandardMessagePassingRules.jl/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ReactiveBayes/StandardMessagePassingRules.jl/releases/tag/v1.0.0

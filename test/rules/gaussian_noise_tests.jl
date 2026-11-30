@@ -64,21 +64,44 @@
     end
 end
 
-# Where `W + Σ⁻¹` is not positive definite, the integral over the other edge diverges, and the formulas
-# would return an infinite or wrongly signed precision
+# Where `W + Σ⁻¹` is not positive definite, the integral over the other edge diverges. The formulas
+# continue it, as loopy Gaussian belief propagation does, whose messages may be indefinite on the
+# way to proper beliefs: the precision is `(W⁻¹ + Σ)⁻¹` where `W` is invertible. Only a singular
+# `I + W Σ`, an infinite precision, throws.
 @testitem "rules:Gaussian nodes: a message whose integral through the noise diverges" tags = [:rules] begin
     using StandardMessagePassingRules, MessagePassingRulesTestUtils, MessagePassingRulesBase, ExponentialFamily, BayesBase, Distributions
     using LinearAlgebra
 
-    for w in (-0.5, -1.0)
-        message = NormalWeightedMeanPrecision(0.4, w)
-        @test_throws ArgumentError call_message_update_rule(NormalMeanVariance, :μ; m = (out = message, v = PointMass(2.0)))
-        @test_throws ArgumentError call_message_update_rule(NormalMeanPrecision, :out; m = (μ = message, τ = PointMass(0.5)))
+    # `1 + w v = -1`: the precision `1 / (1 / w + v) = 1`, of the other sign, and the mean stays `ξ / w`
+    message = NormalWeightedMeanPrecision(0.4, -1.0)
+    for result in (
+            getresult(call_message_update_rule(NormalMeanVariance, :μ; m = (out = message, v = PointMass(2.0)))),
+            getresult(call_message_update_rule(NormalMeanPrecision, :out; m = (μ = message, τ = PointMass(0.5)))),
+        )
+        @test result isa NormalWeightedMeanPrecision && collect(weightedmean_precision(result)) ≈ [-0.4, 1.0]
     end
-    message = MvNormalWeightedMeanPrecision([0.5, -1.0], [1.0 0.0; 0.0 -10.0])
+    # `1 + w v = 0`
+    message = NormalWeightedMeanPrecision(0.4, -0.5)
+    @test_throws "infinite precision" call_message_update_rule(NormalMeanVariance, :μ; m = (out = message, v = PointMass(2.0)))
+    @test_throws "infinite precision" call_message_update_rule(NormalMeanPrecision, :out; m = (μ = message, τ = PointMass(0.5)))
+
     Σ = [0.5 0.1; 0.1 0.3]
-    @test_throws ArgumentError call_message_update_rule(MvNormalMeanCovariance, :μ; m = (out = message, Σ = PointMass(Σ)))
-    @test_throws ArgumentError call_message_update_rule(MvNormalMeanPrecision, :out; m = (μ = message, Λ = PointMass(inv(Σ))))
+    W = [1.0 0.0; 0.0 -10.0]
+    ξ = [0.5, -1.0]
+    message = MvNormalWeightedMeanPrecision(ξ, W)
+    W′ = inv(inv(W) + Σ)
+    for result in (
+            getresult(call_message_update_rule(MvNormalMeanCovariance, :μ; m = (out = message, Σ = PointMass(Σ)))),
+            getresult(call_message_update_rule(MvNormalMeanPrecision, :out; m = (μ = message, Λ = PointMass(inv(Σ))))),
+        )
+        ξr, Wr = weightedmean_precision(result)
+        @test result isa MvNormalWeightedMeanPrecision && Wr ≈ W′ && ξr ≈ W′ * (W \ ξ)
+    end
+    # a noise whose inverse is exact in floating point, so that `I + W Σ` is exactly singular
+    Σ = [0.5 0.0; 0.0 0.25]
+    singular = MvNormalWeightedMeanPrecision(ξ, -inv(Σ))
+    @test_throws "infinite precision" call_message_update_rule(MvNormalMeanCovariance, :μ; m = (out = singular, Σ = PointMass(Σ)))
+    @test_throws "infinite precision" call_message_update_rule(MvNormalMeanPrecision, :out; m = (μ = singular, Λ = PointMass(inv(Σ))))
 end
 
 @testitem "rules:Gaussian nodes: a known noise as a marginal, improper messages through it" tags = [:rules] begin

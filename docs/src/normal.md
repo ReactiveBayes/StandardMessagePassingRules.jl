@@ -80,8 +80,11 @@ variance, adds the variances:
 
 A message in weighted-mean form goes through the noise in natural parameters, and comes out in
 weighted-mean form. It may be improper, as the sites of cavity propagation can be: a singular or
-indefinite precision is propagated exactly, as long as the precision plus `1/v` is positive, and
-otherwise the integral over `out` diverges and the rule throws an `ArgumentError`:
+indefinite precision is propagated exactly, as long as the precision plus `1/v` is positive. Where
+it is not, the integral over `out` diverges, and the rule continues the formulas, as loopy Gaussian
+belief propagation does, whose messages may be indefinite on the way to proper beliefs. Only where
+the precision plus `1/v` is zero, and the message would have an infinite precision, does the rule
+throw an `ArgumentError`. Here the precision is `-0.25` and `1/v` is `0.5`:
 
 ```@example normal
 @call_message_update_rule(
