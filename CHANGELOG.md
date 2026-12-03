@@ -6,6 +6,11 @@ All notable changes to StandardMessagePassingRules.jl are documented here. The f
 
 ## [Unreleased]
 
+### Changed
+
+- Project multivariate Gaussian messages in precision form through `dot` using a linear solve,
+  avoiding construction of the full covariance matrix.
+
 ## [1.0.0] - 2026-10-12
 
 The first release: the standard nodes (the distributions, arithmetic, logic, the mixtures and Probit), developed in the
