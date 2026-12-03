@@ -12,12 +12,12 @@ dot_forward(a, m_x) = ((μ, Σ) = mean_cov(m_x); NormalMeanVariance(dot(a, μ), 
 
 # Compute a single covariance action from the precision instead of materializing its inverse.
 function dot_forward(a::AbstractVector, q::MvNormalWeightedMeanPrecision)
-    solved = fastcholesky(invcov(q)) \ a
+    solved = fastcholesky(precision(q)) \ a
     return NormalMeanVariance(dot(solved, weightedmean(q)), dot(a, solved))
 end
 
 function dot_forward(a::AbstractVector, q::MvNormalMeanPrecision)
-    solved = fastcholesky(invcov(q)) \ a
+    solved = fastcholesky(precision(q)) \ a
     return NormalMeanVariance(dot(a, mean(q)), dot(a, solved))
 end
 
