@@ -39,6 +39,33 @@
     @test_throws r"Please use SoftDot instead" getresult(call_message_update_rule(dot, :out; m = (in1 = NormalMeanVariance(1.0, 1.0), in2 = NormalMeanVariance(1.0, 1.0))))
 end
 
+@testitem "rules:dot:precision projection" tags = [:rules] begin
+    using StandardMessagePassingRules, MessagePassingRulesBase, ExponentialFamily, BayesBase, LinearAlgebra, StableRNGs
+
+    rng = StableRNG(42)
+    for T in (Float32, Float64), d in (1, 13), diagonal in (false, true)
+        A = randn(rng, T, d, d)
+        covariance = diagonal ? Diagonal(one(T) .+ abs.(randn(rng, T, d))) : A * A' + Matrix{T}(I, d, d)
+        W = diagonal ? inv(covariance) : Matrix(inv(Symmetric(covariance)))
+        m = randn(rng, T, d)
+        a = randn(rng, T, d)
+        expected_mean = dot(a, m)
+        expected_variance = dot(a, covariance, a)
+        for q in (MvNormalMeanPrecision(m, W), MvNormalWeightedMeanPrecision(W * m, W))
+            original_parameters = deepcopy(params(q))
+            original_a = copy(a)
+            for messages in ((in1 = PointMass(a), in2 = q), (in1 = q, in2 = PointMass(a)))
+                result = getresult(call_message_update_rule(dot, :out; m = messages))
+                @test mean(result) ≈ expected_mean
+                @test var(result) ≈ expected_variance
+            end
+            # A factorization or solve must not overwrite parameters shared by other edges.
+            @test params(q) == original_parameters
+            @test a == original_a
+        end
+    end
+end
+
 @testitem "rules:dot:in1-in2" tags = [:rules] begin
     using StandardMessagePassingRules, MessagePassingRulesTestUtils, MessagePassingRulesBase, ExponentialFamily, BayesBase, Distributions, LinearAlgebra
     using MessagePassingRulesBase: RuleContext

@@ -10,6 +10,17 @@ const DOT_OF_NORMALS = "The rule for the dot product node between two NormalDist
 # out = aᵀx for a known a and a Gaussian x: N(aᵀE[x], aᵀ Cov[x] a).
 dot_forward(a, m_x) = ((μ, Σ) = mean_cov(m_x); NormalMeanVariance(dot(a, μ), dot(a, Σ, a)))
 
+# Compute a single covariance action from the precision instead of materializing its inverse.
+function dot_forward(a::AbstractVector, q::MvNormalWeightedMeanPrecision)
+    solved = fastcholesky(precision(q)) \ a
+    return NormalMeanVariance(dot(solved, weightedmean(q)), dot(a, solved))
+end
+
+function dot_forward(a::AbstractVector, q::MvNormalMeanPrecision)
+    solved = fastcholesky(precision(q)) \ a
+    return NormalMeanVariance(dot(a, mean(q)), dot(a, solved))
+end
+
 # The likelihood of x from out = aᵀx: weighted mean a ξ_out and precision a w_out aᵀ, rank one
 # for a vector a, so it goes through the matrix correction.
 function dot_backward(ctx, m_a::PointMass, m_out)
