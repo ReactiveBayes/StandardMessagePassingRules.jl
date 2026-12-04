@@ -39,22 +39,21 @@ end
                 GammaShapeRate(0.5 * 2.0 + 0.5 * 3.0, 0.5 / 3 + 0.5 / 2),
         ],
     )
-    # ExponentialFamily's E[log Γ(a)] for a GammaShapeRate is a Float64 whatever its inputs
-    # (ExponentialFamily.jl#322), so the switch rule and the energy are not checked in Float32;
-    # a Categorical is not checked in BigFloat either, whose probabilities no longer sum to one
+    # The expected value uses E[log Γ(a)] of ExponentialFamily 2.9.3, which includes Binet's remainder.
+    # A Categorical is not checked in BigFloat, whose probabilities no longer sum to one
     # (see gamma_categorical_dirichlet_tests.jl).
     @test_message_update_rule(
-        node = GammaMixture, target = :switch, float_types = (Float64,), atol = 1.0e-6,
+        node = GammaMixture, target = :switch, float_types = (Float32, Float64), atol = 1.0e-6,
         cases = [
             (q = (out = GammaShapeRate(2.0, 1.0), a = (GammaShapeRate(1.0, 2.0), GammaShapeRate(2.0, 3.0)), b = (GammaShapeRate(3.0, 1.0), GammaShapeRate(4.0, 2.0))),) =>
-                Categorical([0.08088693183519022, 0.9191130681648099]),
+                Categorical([0.07061088571456212, 0.9293891142854379]),
         ],
     )
     # The components' GammaShapeRate energies, weighted by the switch.
     q_out, q_a, q_b = GammaShapeRate(1.0, 1.0), (GammaShapeRate(2.0, 3.0), GammaShapeRate(4.0, 5.0)), (GammaShapeRate(1.5, 2.5), GammaShapeRate(3.5, 4.5))
     component(k) = getresult(call_average_energy(GammaShapeRate; q = (out = q_out, α = q_a[k], β = q_b[k])))
     @test_average_energy(
-        node = GammaMixture, float_types = (Float64,),
+        node = GammaMixture, float_types = (Float32, Float64),
         cases = [(q = (out = q_out, switch = Categorical([0.2, 0.8]), a = q_a, b = q_b),) => 0.2 * component(1) + 0.8 * component(2)],
     )
 end
