@@ -1,3 +1,44 @@
+# Belief propagation: exact Gaussian convolution over `out` and `μ`, closed-form log-density
+# on the positive half-line (or conjugate Gamma when both are point masses).
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (m[:out]::PointMass, m[:μ]::PointMass),
+    body = (args) -> normal_precision_bp_message(args.m[:out], args.m[:μ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (m[:out]::PointMass, m[:μ]::UnivariateNormalDistributionsFamily),
+    body = (args) -> normal_precision_bp_message(args.m[:out], args.m[:μ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (q[:out]::PointMass, m[:μ]::UnivariateNormalDistributionsFamily),
+    body = (args) -> normal_precision_bp_message(args.q[:out], args.m[:μ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (m[:out]::UnivariateNormalDistributionsFamily, m[:μ]::PointMass),
+    body = (args) -> normal_precision_bp_message(args.m[:μ], args.m[:out]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (m[:out]::UnivariateNormalDistributionsFamily, q[:μ]::PointMass),
+    body = (args) -> normal_precision_bp_message(args.q[:μ], args.m[:out]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :τ,
+    args = (m[:out]::UnivariateNormalDistributionsFamily, m[:μ]::UnivariateNormalDistributionsFamily),
+    body = (args) -> normal_precision_bp_message(args.m[:out], args.m[:μ]),
+)
+
+# Variational
+
 @define_message_update_rule(
     node = NormalMeanPrecision, target = :τ,
     args = (q[:out]::Any, q[:μ]::Any),
