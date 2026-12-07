@@ -14,6 +14,24 @@
 
 @define_message_update_rule(
     node = NormalMeanPrecision, target = :out,
+    args = (m[:μ]::PointMass, m[:τ]::GammaDistributionsFamily),
+    body = (args) -> normal_gamma_point_bp_message(args.m[:μ], args.m[:τ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :out,
+    args = (q[:μ]::PointMass, m[:τ]::GammaDistributionsFamily),
+    body = (args) -> normal_gamma_point_bp_message(args.q[:μ], args.m[:τ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :out, ctx = (:expectation,),
+    args = (m[:μ]::UnivariateNormalDistributionsFamily, m[:τ]::GammaDistributionsFamily),
+    body = (ctx, args) -> normal_gamma_bp_message(ctx, args.m[:μ], args.m[:τ]),
+)
+
+@define_message_update_rule(
+    node = NormalMeanPrecision, target = :out,
     args = (q[:μ]::PointMass, q[:τ]::PointMass),
     logscale = 0,
     body = (args) -> NormalMeanPrecision(mean(args.q[:μ]), mean(args.q[:τ])),

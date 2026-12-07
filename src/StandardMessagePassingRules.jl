@@ -98,6 +98,7 @@ include("rules/normal_mean_variance/var.jl")
 include("rules/normal_mean_variance/marginals.jl")
 
 include("nodes/normal_mean_precision.jl")
+include("rules/normal_mean_precision/bp_helpers.jl")
 include("rules/normal_mean_precision/out.jl")
 include("rules/normal_mean_precision/mean.jl")
 include("rules/normal_mean_precision/precision.jl")

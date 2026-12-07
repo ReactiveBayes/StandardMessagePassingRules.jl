@@ -4,6 +4,22 @@ All notable changes to StandardMessagePassingRules.jl are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Belief-propagation message update rules for `NormalMeanPrecision`:
+  - Towards `:τ`: exact closed-form Gaussian convolution over `:out` and `:μ` (`PointMass` and
+    `UnivariateNormalDistributionsFamily`, including improper Gaussian messages), returning a
+    `GammaShapeRate` (for two distinct point masses) or a `ContinuousUnivariateLogPdf` on the
+    positive half-line.
+  - Towards `:out` and `:μ` given a `GammaDistributionsFamily` message on `:τ`: exact Student-t
+    (`c + sqrt(b / a) * TDist(2a)`) when the other Gaussian edge is a `PointMass`, and exact
+    analytical Gaussian marginalisation (absorbing `τ^(1/2)` into `Gamma(a + 1/2, b)`) followed by
+    1D integration over `τ` via the `BayesBase` expectation protocol (`ctx.expectation` or
+    `ExpectationDynamicRouter()`) when the other Gaussian edge is a
+    `UnivariateNormalDistributionsFamily`.
+
 ## [1.1.2]
 
 ### Performance Improvements
