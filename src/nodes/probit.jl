@@ -12,7 +12,7 @@ Its algorithm is [`ProbitEP`](@ref), and it also has rules under
 [`DefaultAlgorithm`](@extref MessagePassingRulesBase.DefaultAlgorithm). Under `DefaultAlgorithm` the
 message towards `in` is the exact likelihood, as a log-density, rather than a normal. Both
 algorithms have an average energy, computed by
-[`GaussHermiteCubature`](@extref MessagePassingRulesApproximations.GaussHermiteCubature). No rule
+[`GaussHermiteCubature`](@extref MessagePassingRulesApproximations ExpectationApproximations.MPRACompat.GaussHermiteCubature). No rule
 declares a log scale.
 
 Under `ProbitEP` the rule towards `in` reads the message on `in` itself, so in a graph with a
@@ -66,7 +66,7 @@ true
 ```
 
 See also [`Probit`](@ref), and
-[`GaussHermiteCubature`](@extref MessagePassingRulesApproximations.GaussHermiteCubature) for the
+[`GaussHermiteCubature`](@extref MessagePassingRulesApproximations ExpectationApproximations.MPRACompat.GaussHermiteCubature) for the
 cubature.
 """
 struct ProbitEP <: AbstractAlgorithm
