@@ -4,6 +4,15 @@ All notable changes to StandardMessagePassingRules.jl are documented here. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The documentation builds again. MessagePassingRulesApproximations 1.1 moved its code into
+  `ExpectationApproximations.MPRACompat` and re-exports it, and its published inventory lists
+  the names under that module. The links to `GaussHermiteCubature` now name it there, as
+  `ExpectationApproximations.MPRACompat.GaussHermiteCubature`.
+
 ## [1.1.2]
 
 ### Performance Improvements

@@ -64,7 +64,7 @@ Algorithm section explains.
 [`ProbitEP`](@ref)`(; p = 32)` is the node's own
 [algorithm](@extref MessagePassingRulesBase glossary-algorithm), so a model that names none runs
 it. Its keyword `p` is the number of Gauss–Hermite points of the average energy
-([`GaussHermiteCubature`](@extref MessagePassingRulesApproximations.GaussHermiteCubature)); the
+([`GaussHermiteCubature`](@extref MessagePassingRulesApproximations ExpectationApproximations.MPRACompat.GaussHermiteCubature)); the
 messages are closed-form and ignore it. The algorithm declares its
 [dependencies](@extref MessagePassingRulesBase glossary-dependencies), the inputs each rule
 takes:
