@@ -7,28 +7,108 @@ const NormalOrPoint = Union{PointMass, NormalDistributionsFamily}
 
 # The message for `a + b` and for `a - b`, given the messages of `a` and `b`, in the parameters
 # the inputs come in. `+` and `-` both use them: towards `out` of `+` is `sum_message(in1, in2)`,
-# towards `in1` is `difference_message(out, in2)`, and so on. A multivariate normal's moments are
-# taken together, with `mean_cov`.
+# towards `in1` is `difference_message(out, in2)`, and so on. Messages in weighted-mean form may
+# be flat, singular or indefinite (e.g. uninformative messages or cavity sites), so they stay in
+# natural parameters without inverting their precision, matching `through_noise`. A multivariate
+# normal's moments are taken together, with `mean_cov`.
+function singular_addition_message(a, b)
+    return "The messages $(a) and $(b) cannot be combined through `+`/`-`: their combined precision is singular, so the resulting message would have an infinite precision."
+end
+
+function _wmp_with_normal(a::NormalWeightedMeanPrecision, b::UnivariateNormalDistributionsFamily, s::Int)
+    ξ, w = weightedmean_precision(a)
+    μ, v = mean_var(b)
+    k = 1 + w * v
+    iszero(k) && throw(ArgumentError(singular_addition_message(a, b)))
+    return NormalWeightedMeanPrecision((ξ + s * w * μ) / k, w / k)
+end
+
+function _normal_minus_wmp(a::UnivariateNormalDistributionsFamily, b::NormalWeightedMeanPrecision)
+    μ, v = mean_var(a)
+    ξ, w = weightedmean_precision(b)
+    k = 1 + w * v
+    iszero(k) && throw(ArgumentError(singular_addition_message(a, b)))
+    return NormalWeightedMeanPrecision((w * μ - ξ) / k, w / k)
+end
+
+function _wmp_pair(a::NormalWeightedMeanPrecision, b::NormalWeightedMeanPrecision, s::Int)
+    ξa, wa = weightedmean_precision(a)
+    ξb, wb = weightedmean_precision(b)
+    if (iszero(wa) && iszero(ξa)) || (iszero(wb) && iszero(ξb))
+        z = zero(ξa + ξb + wa + wb)
+        return NormalWeightedMeanPrecision(z, z)
+    end
+    d = wa + wb
+    iszero(d) && throw(ArgumentError(singular_addition_message(a, b)))
+    return NormalWeightedMeanPrecision((wb * ξa + s * wa * ξb) / d, (wa * wb) / d)
+end
+
+function _wmp_with_normal(a::MvNormalWeightedMeanPrecision, b::MultivariateNormalDistributionsFamily, s::Int)
+    ξ, W = weightedmean_precision(a)
+    μ, Σ = mean_cov(b)
+    K = LinearAlgebra.lu(LinearAlgebra.I + W * Σ; check = false)
+    LinearAlgebra.issuccess(K) || throw(ArgumentError(singular_addition_message(a, b)))
+    W′ = K \ W
+    return MvNormalWeightedMeanPrecision(K \ (ξ + s * (W * μ)), (W′ + W′') / 2)
+end
+
+function _normal_minus_wmp(a::MultivariateNormalDistributionsFamily, b::MvNormalWeightedMeanPrecision)
+    μ, Σ = mean_cov(a)
+    ξ, W = weightedmean_precision(b)
+    K = LinearAlgebra.lu(LinearAlgebra.I + W * Σ; check = false)
+    LinearAlgebra.issuccess(K) || throw(ArgumentError(singular_addition_message(a, b)))
+    W′ = K \ W
+    return MvNormalWeightedMeanPrecision(K \ (W * μ - ξ), (W′ + W′') / 2)
+end
+
+function _wmp_pair(a::MvNormalWeightedMeanPrecision, b::MvNormalWeightedMeanPrecision, s::Int)
+    ξa, Wa = weightedmean_precision(a)
+    ξb, Wb = weightedmean_precision(b)
+    if (all(iszero, Wa) && all(iszero, ξa)) || (all(iszero, Wb) && all(iszero, ξb))
+        return MvNormalWeightedMeanPrecision(zero(ξa + ξb), zero(Wa + Wb))
+    end
+    S = LinearAlgebra.lu(Wa + Wb; check = false)
+    LinearAlgebra.issuccess(S) || throw(ArgumentError(singular_addition_message(a, b)))
+    W′ = Wa - Wa * (S \ Wa)
+    ξ′ = ξa - Wa * (S \ (ξa - s * ξb))
+    return MvNormalWeightedMeanPrecision(ξ′, (W′ + W′') / 2)
+end
+
 sum_message(a::PointMass, b::PointMass) = PointMass(mean(a) + mean(b))
 sum_message(a::Distribution, b::Distribution) = convolve(a, b)
 sum_message(a::UnivariateNormalDistributionsFamily, b::UnivariateNormalDistributionsFamily) = NormalMeanVariance(mean(a) + mean(b), var(a) + var(b))
+sum_message(a::NormalWeightedMeanPrecision, b::UnivariateNormalDistributionsFamily) = _wmp_with_normal(a, b, 1)
+sum_message(a::UnivariateNormalDistributionsFamily, b::NormalWeightedMeanPrecision) = _wmp_with_normal(b, a, 1)
+sum_message(a::NormalWeightedMeanPrecision, b::NormalWeightedMeanPrecision) = _wmp_pair(a, b, 1)
 sum_message(a::MultivariateNormalDistributionsFamily, b::MultivariateNormalDistributionsFamily) = ((μa, Σa) = mean_cov(a); (μb, Σb) = mean_cov(b); MvNormalMeanCovariance(μa + μb, Σa + Σb))
+sum_message(a::MvNormalWeightedMeanPrecision, b::MultivariateNormalDistributionsFamily) = _wmp_with_normal(a, b, 1)
+sum_message(a::MultivariateNormalDistributionsFamily, b::MvNormalWeightedMeanPrecision) = _wmp_with_normal(b, a, 1)
+sum_message(a::MvNormalWeightedMeanPrecision, b::MvNormalWeightedMeanPrecision) = _wmp_pair(a, b, 1)
 sum_message(a::PointMass, b::NormalDistributionsFamily) = sum_message(b, a)
 sum_message(a::UnivariateNormalDistributionsFamily, b::PointMass) = NormalMeanVariance(mean(a) + mean(b), var(a))
 sum_message(a::MultivariateNormalDistributionsFamily, b::PointMass) = ((μ, Σ) = mean_cov(a); MvNormalMeanCovariance(μ + mean(b), Σ))
 sum_message(a::NormalMeanPrecision, b::PointMass) = NormalMeanPrecision(mean(a) + mean(b), precision(a))
+sum_message(a::NormalWeightedMeanPrecision, b::PointMass) = ((ξ, w) = weightedmean_precision(a); NormalWeightedMeanPrecision(ξ + w * mean(b), w))
 sum_message(a::MvNormalMeanPrecision, b::PointMass) = MvNormalMeanPrecision(mean(a) + mean(b), precision(a))
 sum_message(a::MvNormalWeightedMeanPrecision, b::PointMass) = ((ξ, W) = weightedmean_precision(a); MvNormalWeightedMeanPrecision(ξ + W * mean(b), W))
 
 difference_message(a::PointMass, b::PointMass) = PointMass(mean(a) - mean(b))
 difference_message(a::UnivariateNormalDistributionsFamily, b::UnivariateNormalDistributionsFamily) = NormalMeanVariance(mean(a) - mean(b), var(a) + var(b))
+difference_message(a::NormalWeightedMeanPrecision, b::UnivariateNormalDistributionsFamily) = _wmp_with_normal(a, b, -1)
+difference_message(a::UnivariateNormalDistributionsFamily, b::NormalWeightedMeanPrecision) = _normal_minus_wmp(a, b)
+difference_message(a::NormalWeightedMeanPrecision, b::NormalWeightedMeanPrecision) = _wmp_pair(a, b, -1)
 difference_message(a::MultivariateNormalDistributionsFamily, b::MultivariateNormalDistributionsFamily) = ((μa, Σa) = mean_cov(a); (μb, Σb) = mean_cov(b); MvNormalMeanCovariance(μa - μb, Σa + Σb))
+difference_message(a::MvNormalWeightedMeanPrecision, b::MultivariateNormalDistributionsFamily) = _wmp_with_normal(a, b, -1)
+difference_message(a::MultivariateNormalDistributionsFamily, b::MvNormalWeightedMeanPrecision) = _normal_minus_wmp(a, b)
+difference_message(a::MvNormalWeightedMeanPrecision, b::MvNormalWeightedMeanPrecision) = _wmp_pair(a, b, -1)
 difference_message(a::UnivariateNormalDistributionsFamily, b::PointMass) = NormalMeanVariance(mean(a) - mean(b), var(a))
 difference_message(a::PointMass, b::UnivariateNormalDistributionsFamily) = NormalMeanVariance(mean(a) - mean(b), var(b))
 difference_message(a::MultivariateNormalDistributionsFamily, b::PointMass) = ((μ, Σ) = mean_cov(a); MvNormalMeanCovariance(μ - mean(b), Σ))
 difference_message(a::PointMass, b::MultivariateNormalDistributionsFamily) = ((μ, Σ) = mean_cov(b); MvNormalMeanCovariance(mean(a) - μ, Σ))
 difference_message(a::NormalMeanPrecision, b::PointMass) = NormalMeanPrecision(mean(a) - mean(b), precision(a))
 difference_message(a::PointMass, b::NormalMeanPrecision) = NormalMeanPrecision(mean(a) - mean(b), precision(b))
+difference_message(a::NormalWeightedMeanPrecision, b::PointMass) = ((ξ, w) = weightedmean_precision(a); NormalWeightedMeanPrecision(ξ - w * mean(b), w))
+difference_message(a::PointMass, b::NormalWeightedMeanPrecision) = ((ξ, w) = weightedmean_precision(b); NormalWeightedMeanPrecision(w * mean(a) - ξ, w))
 difference_message(a::MvNormalMeanPrecision, b::PointMass) = MvNormalMeanPrecision(mean(a) - mean(b), precision(a))
 difference_message(a::PointMass, b::MvNormalMeanPrecision) = MvNormalMeanPrecision(mean(a) - mean(b), precision(b))
 difference_message(a::MvNormalWeightedMeanPrecision, b::PointMass) = ((ξ, W) = weightedmean_precision(a); MvNormalWeightedMeanPrecision(ξ - W * mean(b), W))

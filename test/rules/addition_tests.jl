@@ -13,14 +13,14 @@
             (m = (in = (NormalMeanVariance(-1.0, 3.0), PointMass(-3.0)),),) => NormalMeanVariance(-4.0, 3.0),
             (m = (in = (NormalMeanPrecision(4.0, 7.0), PointMass(1.0)),),) => NormalMeanPrecision(5.0, 7.0),
             (m = (in = (NormalMeanPrecision(-1.0, 2.0), PointMass(-3.0)),),) => NormalMeanPrecision(-4.0, 2.0),
-            (m = (in = (NormalWeightedMeanPrecision(4.0, 2.0), PointMass(1.0)),),) => NormalMeanVariance(3.0, 1 / 2),
-            (m = (in = (NormalWeightedMeanPrecision(8.0, 4.0), PointMass(-3.0)),),) => NormalMeanVariance(-1.0, 1 / 4),
+            (m = (in = (NormalWeightedMeanPrecision(4.0, 2.0), PointMass(1.0)),),) => NormalWeightedMeanPrecision(6.0, 2.0),
+            (m = (in = (NormalWeightedMeanPrecision(8.0, 4.0), PointMass(-3.0)),),) => NormalWeightedMeanPrecision(-4.0, 4.0),
             (m = (in = (PointMass(1.0), NormalMeanVariance(1.0, 2.0)),),) => NormalMeanVariance(2.0, 2.0),
             (m = (in = (PointMass(-3.0), NormalMeanVariance(-1.0, 3.0)),),) => NormalMeanVariance(-4.0, 3.0),
             (m = (in = (PointMass(1.0), NormalMeanPrecision(4.0, 7.0)),),) => NormalMeanPrecision(5.0, 7.0),
             (m = (in = (PointMass(-3.0), NormalMeanPrecision(-1.0, 2.0)),),) => NormalMeanPrecision(-4.0, 2.0),
-            (m = (in = (PointMass(1.0), NormalWeightedMeanPrecision(4.0, 2.0)),),) => NormalMeanVariance(3.0, 1 / 2),
-            (m = (in = (PointMass(-3.0), NormalWeightedMeanPrecision(8.0, 4.0)),),) => NormalMeanVariance(-1.0, 1 / 4),
+            (m = (in = (PointMass(1.0), NormalWeightedMeanPrecision(4.0, 2.0)),),) => NormalWeightedMeanPrecision(6.0, 2.0),
+            (m = (in = (PointMass(-3.0), NormalWeightedMeanPrecision(8.0, 4.0)),),) => NormalWeightedMeanPrecision(-4.0, 4.0),
             (m = (in = (MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), PointMass([1.0, 1.0])),),) => MvNormalMeanCovariance([2.0, 4.0], [3.0 2.0; 2.0 4.0]),
             (m = (in = (MvNormalMeanCovariance([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), PointMass([1.0, 1.0])),),) => MvNormalMeanCovariance([-3.0, 4.0], [3.0 2.0; 2.0 4.0]),
             (m = (in = (MvNormalMeanPrecision([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), PointMass([1.0, 1.0])),),) => MvNormalMeanPrecision([-3.0, 4.0], [3.0 2.0; 2.0 4.0]),
@@ -38,18 +38,18 @@
             (m = (in = (NormalMeanPrecision(2.0, 2.0), NormalMeanPrecision(-1.0, 3.0)),),) => NormalMeanVariance(1.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (in = (NormalMeanPrecision(-1.0, 2.0), NormalMeanPrecision(-1.0, 3.0)),),) => NormalMeanVariance(-2.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (in = (NormalMeanPrecision(2.0, 2.0), NormalMeanVariance(-1.0, 3.0)),),) => NormalMeanVariance(1.0, 3.5),
-            (m = (in = (NormalWeightedMeanPrecision(8.0, 4.0), NormalMeanVariance(-3.0, 1.0)),),) => NormalMeanVariance(-1.0, 5 / 4),
-            (m = (in = (NormalMeanVariance(-4.0, 2.0), NormalWeightedMeanPrecision(6.0, 3.0)),),) => NormalMeanVariance(-2.0, 7 / 3),
+            (m = (in = (NormalWeightedMeanPrecision(8.0, 4.0), NormalMeanVariance(-3.0, 1.0)),),) => NormalWeightedMeanPrecision(-4 / 5, 4 / 5),
+            (m = (in = (NormalMeanVariance(-4.0, 2.0), NormalWeightedMeanPrecision(6.0, 3.0)),),) => NormalWeightedMeanPrecision(-6 / 7, 3 / 7),
             (m = (in = (MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0])),),) => MvNormalMeanCovariance([2.0, 6.0], [6.0 4.0; 4.0 8.0]),
             (m = (in = (MvNormalMeanCovariance([-1.0, 3.0], [3.0 2.0; 2.0 4.0]), MvNormalMeanCovariance([0.0, 3.0], [3.0 2.0; 2.0 4.0])),),) => MvNormalMeanCovariance([-1.0, 6.0], [6.0 4.0; 4.0 8.0]),
             (m = (in = (MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), MvNormalMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0])),),) => MvNormalMeanCovariance([2.0, -7.0], [1.0 0.0; 0.0 4 / 3]),
             (m = (in = (MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0]), MvNormalMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0])),),) => MvNormalMeanCovariance([2.0, 3.0], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (in = (MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0])),),) => MvNormalMeanCovariance([3 / 2, -7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (in = (MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0]), MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0])),),) => MvNormalMeanCovariance([4 / 5, 2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (in = (MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0])),),) => MvNormalMeanCovariance([3 / 2, -7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0])),),) => MvNormalMeanCovariance([4 / 5, 2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [1.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, 1.0], [1.0 0.0; 0.0 1.0])),),) => MvNormalMeanCovariance([2.0, 5.0], [2.0 0.0; 0.0 2.0]),
-            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [1.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, -1.0], [2.0 0.0; 0.0 2.0])),),) => MvNormalMeanCovariance([1.5, 3.5], [1.5 0.0; 0.0 1.5]),
+            (m = (in = (MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0])),),) => MvNormalWeightedMeanPrecision([3 / 2, -7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (in = (MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0]), MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0])),),) => MvNormalWeightedMeanPrecision([4 / 19, 1 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
+            (m = (in = (MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0])),),) => MvNormalWeightedMeanPrecision([3 / 2, -7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0])),),) => MvNormalWeightedMeanPrecision([4 / 19, 1 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
+            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [1.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, 1.0], [1.0 0.0; 0.0 1.0])),),) => MvNormalWeightedMeanPrecision([1.0, 5 / 2], [1 / 2 0.0; 0.0 1 / 2]),
+            (m = (in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [1.0 0.0; 0.0 1.0]), MvNormalWeightedMeanPrecision([1.0, -1.0], [2.0 0.0; 0.0 2.0])),),) => MvNormalWeightedMeanPrecision([1.0, 7 / 3], [2 / 3 0.0; 0.0 2 / 3]),
         ],
     )
 end
@@ -67,14 +67,14 @@ end
             (m = (out = NormalMeanVariance(-1.0, 3.0), in = (nothing, PointMass(-3.0))),) => NormalMeanVariance(2.0, 3.0),
             (m = (out = NormalMeanPrecision(4.0, 7.0), in = (nothing, PointMass(1.0))),) => NormalMeanPrecision(3.0, 7.0),
             (m = (out = NormalMeanPrecision(-1.0, 2.0), in = (nothing, PointMass(-3.0))),) => NormalMeanPrecision(2.0, 2.0),
-            (m = (out = NormalWeightedMeanPrecision(4.0, 2.0), in = (nothing, PointMass(1.0))),) => NormalMeanVariance(1.0, 1 / 2),
-            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (nothing, PointMass(-3.0))),) => NormalMeanVariance(5.0, 1 / 4),
+            (m = (out = NormalWeightedMeanPrecision(4.0, 2.0), in = (nothing, PointMass(1.0))),) => NormalWeightedMeanPrecision(2.0, 2.0),
+            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (nothing, PointMass(-3.0))),) => NormalWeightedMeanPrecision(20.0, 4.0),
             (m = (out = PointMass(1.0), in = (nothing, NormalMeanVariance(1.0, 2.0))),) => NormalMeanVariance(0.0, 2.0),
             (m = (out = PointMass(-3.0), in = (nothing, NormalMeanVariance(-1.0, 3.0))),) => NormalMeanVariance(-2.0, 3.0),
             (m = (out = PointMass(1.0), in = (nothing, NormalMeanPrecision(4.0, 7.0))),) => NormalMeanPrecision(-3.0, 7.0),
             (m = (out = PointMass(-3.0), in = (nothing, NormalMeanPrecision(-1.0, 2.0))),) => NormalMeanPrecision(-2.0, 2.0),
-            (m = (out = PointMass(1.0), in = (nothing, NormalWeightedMeanPrecision(4.0, 2.0))),) => NormalMeanVariance(-1.0, 1 / 2),
-            (m = (out = PointMass(-3.0), in = (nothing, NormalWeightedMeanPrecision(8.0, 4.0))),) => NormalMeanVariance(-5.0, 1 / 4),
+            (m = (out = PointMass(1.0), in = (nothing, NormalWeightedMeanPrecision(4.0, 2.0))),) => NormalWeightedMeanPrecision(-2.0, 2.0),
+            (m = (out = PointMass(-3.0), in = (nothing, NormalWeightedMeanPrecision(8.0, 4.0))),) => NormalWeightedMeanPrecision(-20.0, 4.0),
             (m = (out = MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (nothing, PointMass([1.0, 1.0]))),) => MvNormalMeanCovariance([0.0, 2.0], [3.0 2.0; 2.0 4.0]),
             (m = (out = MvNormalMeanCovariance([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (nothing, PointMass([1.0, 1.0]))),) => MvNormalMeanCovariance([-5.0, 2.0], [3.0 2.0; 2.0 4.0]),
             (m = (out = MvNormalMeanPrecision([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (nothing, PointMass([3.0, 2.0]))),) => MvNormalMeanPrecision([-7.0, 1.0], [3.0 2.0; 2.0 4.0]),
@@ -92,16 +92,16 @@ end
             (m = (out = NormalMeanPrecision(2.0, 2.0), in = (nothing, NormalMeanPrecision(-1.0, 3.0))),) => NormalMeanVariance(3.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (out = NormalMeanPrecision(-1.0, 2.0), in = (nothing, NormalMeanPrecision(-1.0, 3.0))),) => NormalMeanVariance(0.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (out = NormalMeanPrecision(2.0, 2.0), in = (nothing, NormalMeanVariance(-1.0, 3.0))),) => NormalMeanVariance(3.0, 3.5),
-            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (nothing, NormalMeanVariance(-3.0, 1.0))),) => NormalMeanVariance(5.0, 5 / 4),
-            (m = (out = NormalMeanVariance(-4.0, 2.0), in = (nothing, NormalWeightedMeanPrecision(6.0, 3.0))),) => NormalMeanVariance(-6.0, 7 / 3),
+            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (nothing, NormalMeanVariance(-3.0, 1.0))),) => NormalWeightedMeanPrecision(4.0, 4 / 5),
+            (m = (out = NormalMeanVariance(-4.0, 2.0), in = (nothing, NormalWeightedMeanPrecision(6.0, 3.0))),) => NormalWeightedMeanPrecision(-18 / 7, 3 / 7),
             (m = (out = MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (nothing, MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]))),) => MvNormalMeanCovariance([0.0, 0.0], [6.0 4.0; 4.0 8.0]),
             (m = (out = MvNormalMeanCovariance([-1.0, 1.0], [3.0 2.0; 2.0 4.0]), in = (nothing, MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]))),) => MvNormalMeanCovariance([-2.0, -2.0], [6.0 4.0; 4.0 8.0]),
             (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (nothing, MvNormalMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]))),) => MvNormalMeanCovariance([0.0, 7.0], [1.0 0.0; 0.0 4 / 3]),
             (m = (out = MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0]), in = (nothing, MvNormalMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]))),) => MvNormalMeanCovariance([0.0, -5.0], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (nothing, MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]))),) => MvNormalMeanCovariance([1 / 2, 7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (out = MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), in = (nothing, MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]))),) => MvNormalMeanCovariance([6 / 5, -2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (out = MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), in = (nothing, MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]))),) => MvNormalMeanCovariance([-1 / 2, -7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (out = MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), in = (nothing, MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]))),) => MvNormalMeanCovariance([-6 / 5, 2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
+            (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (nothing, MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]))),) => MvNormalWeightedMeanPrecision([1 / 2, 7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (out = MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), in = (nothing, MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]))),) => MvNormalWeightedMeanPrecision([7 / 19, -3 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
+            (m = (out = MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), in = (nothing, MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]))),) => MvNormalWeightedMeanPrecision([-1 / 2, -7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (out = MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), in = (nothing, MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]))),) => MvNormalWeightedMeanPrecision([-7 / 19, 3 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
         ],
     )
     @test_message_update_rule(
@@ -114,14 +114,14 @@ end
             (m = (out = NormalMeanVariance(-1.0, 3.0), in = (PointMass(-3.0), nothing)),) => NormalMeanVariance(2.0, 3.0),
             (m = (out = NormalMeanPrecision(4.0, 7.0), in = (PointMass(1.0), nothing)),) => NormalMeanPrecision(3.0, 7.0),
             (m = (out = NormalMeanPrecision(-1.0, 2.0), in = (PointMass(-3.0), nothing)),) => NormalMeanPrecision(2.0, 2.0),
-            (m = (out = NormalWeightedMeanPrecision(4.0, 2.0), in = (PointMass(1.0), nothing)),) => NormalMeanVariance(1.0, 1 / 2),
-            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (PointMass(-3.0), nothing)),) => NormalMeanVariance(5.0, 1 / 4),
+            (m = (out = NormalWeightedMeanPrecision(4.0, 2.0), in = (PointMass(1.0), nothing)),) => NormalWeightedMeanPrecision(2.0, 2.0),
+            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (PointMass(-3.0), nothing)),) => NormalWeightedMeanPrecision(20.0, 4.0),
             (m = (out = PointMass(1.0), in = (NormalMeanVariance(1.0, 2.0), nothing)),) => NormalMeanVariance(0.0, 2.0),
             (m = (out = PointMass(-3.0), in = (NormalMeanVariance(-1.0, 3.0), nothing)),) => NormalMeanVariance(-2.0, 3.0),
             (m = (out = PointMass(1.0), in = (NormalMeanPrecision(4.0, 7.0), nothing)),) => NormalMeanPrecision(-3.0, 7.0),
             (m = (out = PointMass(-3.0), in = (NormalMeanPrecision(-1.0, 2.0), nothing)),) => NormalMeanPrecision(-2.0, 2.0),
-            (m = (out = PointMass(1.0), in = (NormalWeightedMeanPrecision(4.0, 2.0), nothing)),) => NormalMeanVariance(-1.0, 1 / 2),
-            (m = (out = PointMass(-3.0), in = (NormalWeightedMeanPrecision(8.0, 4.0), nothing)),) => NormalMeanVariance(-5.0, 1 / 4),
+            (m = (out = PointMass(1.0), in = (NormalWeightedMeanPrecision(4.0, 2.0), nothing)),) => NormalWeightedMeanPrecision(-2.0, 2.0),
+            (m = (out = PointMass(-3.0), in = (NormalWeightedMeanPrecision(8.0, 4.0), nothing)),) => NormalWeightedMeanPrecision(-20.0, 4.0),
             (m = (out = MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (PointMass([1.0, 1.0]), nothing)),) => MvNormalMeanCovariance([0.0, 2.0], [3.0 2.0; 2.0 4.0]),
             (m = (out = MvNormalMeanCovariance([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (PointMass([1.0, 1.0]), nothing)),) => MvNormalMeanCovariance([-5.0, 2.0], [3.0 2.0; 2.0 4.0]),
             (m = (out = MvNormalMeanPrecision([-4.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (PointMass([3.0, 2.0]), nothing)),) => MvNormalMeanPrecision([-7.0, 1.0], [3.0 2.0; 2.0 4.0]),
@@ -139,16 +139,16 @@ end
             (m = (out = NormalMeanPrecision(2.0, 2.0), in = (NormalMeanPrecision(-1.0, 3.0), nothing)),) => NormalMeanVariance(3.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (out = NormalMeanPrecision(-1.0, 2.0), in = (NormalMeanPrecision(-1.0, 3.0), nothing)),) => NormalMeanVariance(0.0, (2.0 + 3.0) / (2.0 * 3.0)),
             (m = (out = NormalMeanPrecision(2.0, 2.0), in = (NormalMeanVariance(-1.0, 3.0), nothing)),) => NormalMeanVariance(3.0, 3.5),
-            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (NormalMeanVariance(-3.0, 1.0), nothing)),) => NormalMeanVariance(5.0, 5 / 4),
-            (m = (out = NormalMeanVariance(-4.0, 2.0), in = (NormalWeightedMeanPrecision(6.0, 3.0), nothing)),) => NormalMeanVariance(-6.0, 7 / 3),
+            (m = (out = NormalWeightedMeanPrecision(8.0, 4.0), in = (NormalMeanVariance(-3.0, 1.0), nothing)),) => NormalWeightedMeanPrecision(4.0, 4 / 5),
+            (m = (out = NormalMeanVariance(-4.0, 2.0), in = (NormalWeightedMeanPrecision(6.0, 3.0), nothing)),) => NormalWeightedMeanPrecision(-18 / 7, 3 / 7),
             (m = (out = MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), in = (MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), nothing)),) => MvNormalMeanCovariance([0.0, 0.0], [6.0 4.0; 4.0 8.0]),
             (m = (out = MvNormalMeanCovariance([-1.0, 1.0], [3.0 2.0; 2.0 4.0]), in = (MvNormalMeanCovariance([1.0, 3.0], [3.0 2.0; 2.0 4.0]), nothing)),) => MvNormalMeanCovariance([-2.0, -2.0], [6.0 4.0; 4.0 8.0]),
             (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (MvNormalMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), nothing)),) => MvNormalMeanCovariance([0.0, 7.0], [1.0 0.0; 0.0 4 / 3]),
             (m = (out = MvNormalMeanCovariance([1.0, -1.0], [3.0 1.0; 1.0 4.0]), in = (MvNormalMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), nothing)),) => MvNormalMeanCovariance([0.0, -5.0], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), nothing)),) => MvNormalMeanCovariance([1 / 2, 7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (out = MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), nothing)),) => MvNormalMeanCovariance([6 / 5, -2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
-            (m = (out = MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), in = (MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), nothing)),) => MvNormalMeanCovariance([-1 / 2, -7 / 3], [1.0 0.0; 0.0 4 / 3]),
-            (m = (out = MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), in = (MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), nothing)),) => MvNormalMeanCovariance([-6 / 5, 2 / 5], [36 / 10 4 / 5; 4 / 5 44 / 10]),
+            (m = (out = MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), in = (MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), nothing)),) => MvNormalWeightedMeanPrecision([1 / 2, 7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (out = MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), in = (MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), nothing)),) => MvNormalWeightedMeanPrecision([7 / 19, -3 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
+            (m = (out = MvNormalWeightedMeanPrecision([1.0, -7.0], [2.0 0.0; 0.0 3.0]), in = (MvNormalMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 1.0]), nothing)),) => MvNormalWeightedMeanPrecision([-1 / 2, -7 / 4], [1.0 0.0; 0.0 3 / 4]),
+            (m = (out = MvNormalWeightedMeanPrecision([1.0, 4.0], [2.0 1.0; 1.0 3.0]), in = (MvNormalMeanCovariance([1.0, 1.0], [3.0 1.0; 1.0 4.0]), nothing)),) => MvNormalWeightedMeanPrecision([-7 / 19, 3 / 19], [11 / 38 -1 / 19; -1 / 19 9 / 38]),
         ],
     )
 end
@@ -215,7 +215,7 @@ end
     # E[in[1]] = E[out] - E[in[2]], not E[in[2]] - E[out].
     @test_message_update_rule(
         node = +, target = (:in, 1),
-        cases = [(m = (out = MvNormalWeightedMeanPrecision([2.0, 4.0], 2 * I2), in = (nothing, MvNormalWeightedMeanPrecision([1.0, 1.0], I2))),) => MvNormalMeanCovariance([0.0, 1.0], 1.5 * I2)],
+        cases = [(m = (out = MvNormalWeightedMeanPrecision([2.0, 4.0], 2 * I2), in = (nothing, MvNormalWeightedMeanPrecision([1.0, 1.0], I2))),) => MvNormalWeightedMeanPrecision([0.0, 2 / 3], (2 / 3) * I2)],
     )
     # Two Gammas of one scale convolve into their shapes' sum.
     @test_message_update_rule(
@@ -298,4 +298,140 @@ end
     mv = getresult(call_marginal_update_rule(+, (:in,); m = (out = PointMass([1.0, 2.0]), in = (MvNormalMeanCovariance([0.0, 0.0], Σ₁), MvNormalMeanCovariance([1.0, 1.0], Σ₂)))))
     @test precision(mv.free) ≈ inv(Σ₁) + inv(Σ₂)
     @test weightedmean(mv.free) ≈ inv(Σ₂) * ([1.0, 2.0] - [1.0, 1.0])
+end
+
+@testitem "rules:+:improper weighted-mean messages" tags = [:rules] begin
+    using StandardMessagePassingRules, MessagePassingRulesTestUtils, MessagePassingRulesBase, ExponentialFamily, BayesBase, Distributions
+    using LinearAlgebra
+
+    # Reference in natural parameters (never inverts W):
+    #   sum:  ∫ exp(ξᵀ(z - y) - ½(z - y)ᵀW(z - y)) N(y | μ, Σ) dy   (s = +1)
+    #   diff: ∫ exp(ξᵀ(x + y) - ½(x + y)ᵀW(x + y)) N(y | μ, Σ) dy   (s = -1)
+    function ref_canonical(ξ, W, μ, Σ, s::Int)
+        K = I + W * Σ
+        W′ = Matrix(Symmetric(K \ W))
+        ξ′ = K \ (ξ + s * (W * μ))
+        return ξ′, W′
+    end
+
+    # Multivariate: flat (0, 0), rank-1 singular, and indefinite (cavity/NGMP site)
+    μ = [1.0, -2.0]
+    Σ = [0.5 0.1; 0.1 0.3]
+    proper_mv = MvNormalMeanCovariance(μ, Σ)
+    proper_mv_wmp = MvNormalWeightedMeanPrecision(Σ \ μ, inv(Σ))
+
+    for (ξ, W) in (
+            ([0.0, 0.0], [0.0 0.0; 0.0 0.0]),
+            ([1.0, 0.0], [2.0 0.0; 0.0 0.0]),
+            ([0.5, -1.0], [1.5 0.2; 0.2 -0.4]),
+        )
+        msg = MvNormalWeightedMeanPrecision(ξ, W)
+        exp_diff = MvNormalWeightedMeanPrecision(ref_canonical(ξ, W, μ, Σ, -1)...)
+        exp_sum = MvNormalWeightedMeanPrecision(ref_canonical(ξ, W, μ, Σ, +1)...)
+
+        for other in (proper_mv, proper_mv_wmp)
+            @test_message_update_rule(
+                node = +, target = (:in, 1),
+                cases = [(m = (out = msg, in = (nothing, other)),) => ExpectedWithLogScale(exp_diff, 0)],
+            )
+            @test_message_update_rule(
+                node = +, target = :out,
+                cases = [(m = (in = (msg, other),),) => ExpectedWithLogScale(exp_sum, 0)],
+            )
+            @test_message_update_rule(
+                node = +, target = :out,
+                cases = [(m = (in = (other, msg),),) => ExpectedWithLogScale(exp_sum, 0)],
+            )
+        end
+
+        # `other - msg`: m_in1(x) = ∫ N(x + y | μ, Σ) exp(ξᵀy - ½yᵀWy) dy
+        K = I + W * Σ
+        exp_other_minus_msg = MvNormalWeightedMeanPrecision(K \ (W * μ - ξ), Matrix(Symmetric(K \ W)))
+        for other in (proper_mv, proper_mv_wmp)
+            @test_message_update_rule(
+                node = +, target = (:in, 1),
+                cases = [(m = (out = other, in = (nothing, msg)),) => ExpectedWithLogScale(exp_other_minus_msg, 0)],
+            )
+        end
+    end
+
+    # Flat + flat (or flat + singular) stays flat cleanly
+    flat_mv = MvNormalWeightedMeanPrecision([0.0, 0.0], zeros(2, 2))
+    sing_mv = MvNormalWeightedMeanPrecision([1.0, 0.0], [2.0 0.0; 0.0 0.0])
+    for other in (flat_mv, sing_mv)
+        @test_message_update_rule(
+            node = +, target = (:in, 1),
+            cases = [(m = (out = flat_mv, in = (nothing, other)),) => ExpectedWithLogScale(flat_mv, 0)],
+        )
+        @test_message_update_rule(
+            node = +, target = :out,
+            cases = [(m = (in = (flat_mv, other),),) => ExpectedWithLogScale(flat_mv, 0)],
+        )
+    end
+
+    # Univariate: flat (0, 0), zero-precision tilt (0.4, 0), negative precision (0.4, -0.2)
+    μs, vs = 1.0, 2.0
+    proper_uv = NormalMeanVariance(μs, vs)
+    proper_uv_wmp = NormalWeightedMeanPrecision(μs / vs, 1 / vs)
+
+    for (ξ, w) in ((0.0, 0.0), (0.4, 0.0), (0.4, -0.2))
+        msg = NormalWeightedMeanPrecision(ξ, w)
+        k = 1 + w * vs
+        exp_diff = NormalWeightedMeanPrecision((ξ - w * μs) / k, w / k)
+        exp_sum = NormalWeightedMeanPrecision((ξ + w * μs) / k, w / k)
+        exp_other_minus_msg = NormalWeightedMeanPrecision((w * μs - ξ) / k, w / k)
+
+        for other in (proper_uv, proper_uv_wmp)
+            @test_message_update_rule(
+                node = +, target = (:in, 1),
+                cases = [
+                    (m = (out = msg, in = (nothing, other)),) => ExpectedWithLogScale(exp_diff, 0),
+                    (m = (out = other, in = (nothing, msg)),) => ExpectedWithLogScale(exp_other_minus_msg, 0),
+                ],
+            )
+            @test_message_update_rule(
+                node = +, target = :out,
+                cases = [
+                    (m = (in = (msg, other),),) => ExpectedWithLogScale(exp_sum, 0),
+                    (m = (in = (other, msg),),) => ExpectedWithLogScale(exp_sum, 0),
+                ],
+            )
+        end
+
+        @test_message_update_rule(
+            node = +, target = (:in, 1),
+            cases = [
+                (m = (out = msg, in = (nothing, PointMass(μs))),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(ξ - w * μs, w), 0),
+                (m = (out = PointMass(μs), in = (nothing, msg)),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(w * μs - ξ, w), 0),
+            ],
+        )
+        @test_message_update_rule(
+            node = +, target = :out,
+            cases = [
+                (m = (in = (msg, PointMass(μs)),),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(ξ + w * μs, w), 0),
+                (m = (in = (PointMass(μs), msg),),) => ExpectedWithLogScale(NormalWeightedMeanPrecision(ξ + w * μs, w), 0),
+            ],
+        )
+    end
+
+    # Flat + flat univariate stays flat
+    flat_uv = NormalWeightedMeanPrecision(0.0, 0.0)
+    @test_message_update_rule(
+        node = +, target = (:in, 1),
+        cases = [(m = (out = flat_uv, in = (nothing, flat_uv)),) => ExpectedWithLogScale(flat_uv, 0)],
+    )
+
+    # Near-zero precision stays well-conditioned (no precision-inversion blow-up)
+    w_tiny = 1e-14
+    res = getresult(call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.0, w_tiny), in = (nothing, NormalMeanVariance(1e3, 1.0)))))
+    ξr, wr = weightedmean_precision(res)
+    @test isfinite(ξr) && isfinite(wr)
+    @test wr ≈ w_tiny / (1 + w_tiny) rtol = 1e-12
+    @test ξr ≈ (-w_tiny * 1e3) / (1 + w_tiny) rtol = 1e-12
+
+    # Singular combined precision throws with a clear message (matching `through_noise`)
+    @test_throws "infinite precision" call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.4, -0.5), in = (nothing, NormalMeanVariance(1.0, 2.0))))
+    @test_throws "infinite precision" call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.4, -0.5), in = (nothing, NormalWeightedMeanPrecision(0.5, 0.5))))
+    Σ_diag = [0.5 0.0; 0.0 0.25]
+    @test_throws "infinite precision" call_message_update_rule(+, (:in, 1); m = (out = MvNormalWeightedMeanPrecision([0.5, -1.0], -inv(Σ_diag)), in = (nothing, MvNormalMeanCovariance([0.0, 0.0], Σ_diag))))
 end
