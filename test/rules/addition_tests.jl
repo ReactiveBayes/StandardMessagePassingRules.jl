@@ -422,12 +422,12 @@ end
     )
 
     # Near-zero precision stays well-conditioned (no precision-inversion blow-up)
-    w_tiny = 1e-14
-    res = getresult(call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.0, w_tiny), in = (nothing, NormalMeanVariance(1e3, 1.0)))))
+    w_tiny = 1.0e-14
+    res = getresult(call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.0, w_tiny), in = (nothing, NormalMeanVariance(1.0e3, 1.0)))))
     ξr, wr = weightedmean_precision(res)
     @test isfinite(ξr) && isfinite(wr)
-    @test wr ≈ w_tiny / (1 + w_tiny) rtol = 1e-12
-    @test ξr ≈ (-w_tiny * 1e3) / (1 + w_tiny) rtol = 1e-12
+    @test wr ≈ w_tiny / (1 + w_tiny) rtol = 1.0e-12
+    @test ξr ≈ (-w_tiny * 1.0e3) / (1 + w_tiny) rtol = 1.0e-12
 
     # Singular combined precision throws with a clear message (matching `through_noise`)
     @test_throws "infinite precision" call_message_update_rule(+, (:in, 1); m = (out = NormalWeightedMeanPrecision(0.4, -0.5), in = (nothing, NormalMeanVariance(1.0, 2.0))))
