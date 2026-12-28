@@ -6,8 +6,14 @@ All notable changes to StandardMessagePassingRules.jl are documented here. The f
 
 ## [Unreleased]
 
+## [1.1.3]
+
 ### Fixed
 
+- The `+` and `-` rules now keep `NormalWeightedMeanPrecision` and `MvNormalWeightedMeanPrecision`
+  messages in natural parameters instead of converting them to moments (`mean_var`/`mean_cov`),
+  so uninformative (flat `(0, 0)`), singular, and indefinite messages propagate cleanly without
+  inverting their precision.
 - The documentation builds again. MessagePassingRulesApproximations 1.1 moved its code into
   `ExpectationApproximations.MPRACompat` and re-exports it, and its published inventory lists
   the names under that module. The links to `GaussHermiteCubature` now name it there, as
